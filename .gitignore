@@ -329,3 +329,7 @@ agent/test_report.html
 # Include the frontend lib directory
 !frontend/src/lib
 /backend/.claude/
+
+# Claude docs
+docs/**/specs
+docs/**/plans
