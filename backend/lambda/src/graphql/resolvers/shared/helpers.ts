@@ -3,6 +3,7 @@ import {Campaign, ChatMessage, Customer} from '../../types/generated';
 import {DbCampaign} from '../../../shared/dynamodb';
 import {InvokeCommand, LambdaClient} from '@aws-sdk/client-lambda';
 import {logError, logInfo} from '../../../shared/log-utils';
+import {maskPhoneNumberForDisplay} from '../../../shared/utils';
 
 export const lambdaClient = new LambdaClient({region: process.env.AWS_REGION || 'us-east-1'});
 
@@ -70,6 +71,7 @@ export function dbCustomerToGraphQL(dbCustomer: any): Omit<Customer, 'chatHistor
         status: dbCustomer.status,
         createdAt: dbCustomer.created_at,
         updatedAt: dbCustomer.updated_at,
+        displayPhoneNumber: maskPhoneNumberForDisplay(dbCustomer.phone_number),
     };
 }
 
@@ -121,5 +123,6 @@ export function dbMessageToGraphQL(dbMessage: any): ChatMessage {
         direction: dbMessage.direction,
         timestamp: dbMessage.timestamp,
         responseType: dbMessage.response_type,
+        displayPhoneNumber: maskPhoneNumberForDisplay(dbMessage.phone_number),
     };
 }
