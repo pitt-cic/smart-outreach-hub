@@ -4,6 +4,7 @@ export type ResponseType = 'automated' | 'manual' | 'ai_agent';
 
 export interface Customer {
     phoneNumber: string;
+    displayPhoneNumber?: string;
     firstName: string;
     lastName: string;
     mostRecentCampaignId?: string;
@@ -16,6 +17,7 @@ export interface Customer {
 export interface ChatMessage {
     id: string;
     phoneNumber: string;
+    displayPhoneNumber?: string;
     campaignId?: string;
     message: string;
     direction: MessageDirection;
