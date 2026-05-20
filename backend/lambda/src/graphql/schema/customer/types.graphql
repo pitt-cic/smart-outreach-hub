@@ -68,6 +68,12 @@ type Customer {
     updatedAt: String!
 
     """
+    Masked version of the phone number for display purposes.
+    Null when masking is disabled via environment configuration.
+    """
+    displayPhoneNumber: String
+
+    """
     Complete message history for this customer across all campaigns.
     Includes both inbound and outbound messages in chronological order.
     """

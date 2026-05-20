@@ -36,6 +36,12 @@ type ChatMessage {
     phoneNumber: String!
 
     """
+    Masked version of the phone number for display purposes.
+    Null when masking is disabled via environment configuration.
+    """
+    displayPhoneNumber: String
+
+    """
     The ID of the campaign this message is associated with.
     Null for messages not related to a specific campaign (e.g., direct replies).
     """
