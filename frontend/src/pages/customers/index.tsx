@@ -235,7 +235,7 @@ export default function CustomersPage() {
                                             </div>
 
                                             <div className="text-sm text-gray-600 mb-1">
-                                                {formatPhoneNumber(customer.phoneNumber)}
+                                                {customer.displayPhoneNumber ?? formatPhoneNumber(customer.phoneNumber)}
                                             </div>
 
                                             <div className="text-xs text-gray-500">
@@ -266,7 +266,7 @@ export default function CustomersPage() {
                                                 </h2>
                                                 <div className="flex items-center space-x-2 text-sm text-gray-600">
                                                     <Phone className="h-4 w-4"/>
-                                                    <span>{formatPhoneNumber(selectedCustomer.phoneNumber)}</span>
+                                                    <span>{selectedCustomer.displayPhoneNumber ?? formatPhoneNumber(selectedCustomer.phoneNumber)}</span>
                                                 </div>
                                             </div>
                                         </div>
