@@ -554,9 +554,6 @@ export default function MessagesPage() {
                                                             <h3 className="font-medium text-gray-900">
                                                                 {getCustomerName(message)}
                                                             </h3>
-                                                            <p className="text-sm text-gray-500">
-                                                                {message.displayPhoneNumber ?? message.phoneNumber}
-                                                            </p>
                                                         </div>
                                                     </div>
 
