@@ -3,5 +3,7 @@
     "smsConfig:phoneNumberId": "phone-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
     "bedrockConfig:modelName": "bedrock-model-name",
     "pydanticConfig:logfireToken": "pydantic-logfire-token",
-    "meetingConfig:calendlyUrl":"https://calendly.com/XXXXXX/15min"
+    "meetingConfig:calendlyUrl":"https://calendly.com/XXXXXX/15min",
+    "displayConfig:maskPhoneNumbers": "true",
+    "displayConfig:maskStrategy": "aggressive"
 }
