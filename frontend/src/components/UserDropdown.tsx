@@ -4,12 +4,12 @@ import {cn} from '@/lib/utils';
 import {ChevronDown, LogOut, Settings, User} from 'lucide-react';
 
 export default function UserDropdown() {
-    const {user, signOut} = useAuth();
+    const {user, givenName, signOut} = useAuth();
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
 
-    // Get user display name
-    const displayName = user?.signInDetails?.loginId || 'User';
+    const email = user?.signInDetails?.loginId || '';
+    const displayName = givenName || email || 'User';
     const userInitials = displayName
         .split(' ')
         .map(name => name.charAt(0))
@@ -56,7 +56,7 @@ export default function UserDropdown() {
                     className="h-8 w-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-sm font-medium">
                     {userInitials}
                 </div>
-                <span className="text-sm font-medium text-gray-700 hidden sm:block">
+                <span className="text-sm font-medium text-gray-700 hidden sm:block max-w-[150px] truncate">
                     {displayName}
                 </span>
                 <ChevronDown className={cn(
@@ -81,7 +81,7 @@ export default function UserDropdown() {
                                     {displayName}
                                 </p>
                                 <p className="text-xs text-gray-500 truncate">
-                                    {user.signInDetails?.loginId}
+                                    {email}
                                 </p>
                             </div>
                         </div>
