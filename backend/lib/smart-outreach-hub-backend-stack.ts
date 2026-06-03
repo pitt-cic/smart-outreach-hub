@@ -27,6 +27,10 @@ interface StackConfig {
 
     // Meeting Configuration
     calendlyUrl: string;
+
+    // Display Masking Configuration
+    maskPhoneNumbers: string;
+    maskStrategy: string;
 }
 
 interface SmartOutreachHubBackendStackProps extends cdk.StackProps {
@@ -46,6 +50,8 @@ export class SmartOutreachHubBackendStack extends cdk.Stack {
             modelName: this.node.getContext('bedrockConfig:modelName'),
             logfireToken: this.node.getContext('pydanticConfig:logfireToken'),
             calendlyUrl: this.node.getContext('meetingConfig:calendlyUrl'),
+            maskPhoneNumbers: this.node.getContext('displayConfig:maskPhoneNumbers') || 'true',
+            maskStrategy: this.node.getContext('displayConfig:maskStrategy') || 'aggressive',
         };
 
         // AWS Amplify App for Frontend Hosting
@@ -512,6 +518,8 @@ export class SmartOutreachHubBackendStack extends cdk.Stack {
                 DYNAMODB_CAMPAIGN_CUSTOMER_TABLE: campaignCustomerTable.tableName,
                 CAMPAIGN_MESSAGE_QUEUE_URL: campaignMessageQueue.queueUrl,
                 CALENDLY_URL: this.stackConfig.calendlyUrl,
+                MASK_PHONE_NUMBERS: this.stackConfig.maskPhoneNumbers,
+                MASK_STRATEGY: this.stackConfig.maskStrategy,
             },
             logGroup: graphqlLogGroup,
         });

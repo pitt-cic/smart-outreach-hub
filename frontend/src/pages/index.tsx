@@ -4,7 +4,7 @@ import Layout from '@/components/Layout';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import {GET_CAMPAIGNS, GET_CUSTOMERS_NEEDING_RESPONSE} from '@/lib/graphql/client';
 import {Campaign, Customer} from '@/types';
-import {formatRelativeTime} from '@/lib/utils';
+import {formatPhoneNumber, formatRelativeTime} from '@/lib/utils';
 import {debugAuth, testGraphQLAuth} from '@/lib/auth-debug';
 import {AlertCircle, Bug, CheckCircle, MessageSquare, Send, TrendingUp, Users} from 'lucide-react';
 import {Link} from 'react-router-dom';
@@ -228,7 +228,7 @@ export default function HomePage() {
                                                             {customer.firstName} {customer.lastName}
                                                         </h3>
                                                         <p className="text-sm text-gray-500">
-                                                            {customer.phoneNumber}
+                                                            {customer.displayPhoneNumber ?? formatPhoneNumber(customer.phoneNumber)}
                                                         </p>
                                                     </div>
                                                 </div>

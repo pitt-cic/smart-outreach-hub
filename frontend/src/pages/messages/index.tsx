@@ -50,15 +50,13 @@ export default function MessagesPage() {
     console.log('📋 Messages from GraphQL:', allMessages.length);
 
     // Extract customer names from phone numbers (simplified)
-    const getCustomerName = (phoneNumber: string) => {
-        // In a real app, you might want to fetch customer data separately
-        // For now, we'll just format the phone number nicely
-        return formatPhoneNumber(phoneNumber);
+    const getCustomerName = (message: any) => {
+        return message.displayPhoneNumber ?? formatPhoneNumber(message.phoneNumber);
     };
 
     // Filter messages
     const filteredMessages = allMessages.filter((message: any) => {
-        const customerName = getCustomerName(message.phoneNumber);
+        const customerName = getCustomerName(message);
 
         const matchesSearch = searchTerm === '' ||
             customerName.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -554,11 +552,8 @@ export default function MessagesPage() {
 
                                                         <div>
                                                             <h3 className="font-medium text-gray-900">
-                                                                {getCustomerName(message.phoneNumber)}
+                                                                {getCustomerName(message)}
                                                             </h3>
-                                                            <p className="text-sm text-gray-500">
-                                                                {message.phoneNumber}
-                                                            </p>
                                                         </div>
                                                     </div>
 

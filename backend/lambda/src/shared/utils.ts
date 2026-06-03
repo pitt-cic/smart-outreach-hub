@@ -42,6 +42,22 @@ export function maskPhoneNumber(phoneNumber: string): string {
     return phoneNumber;
 }
 
+export function maskPhoneNumberForDisplay(phoneNumber: string): string | null {
+    if (process.env.MASK_PHONE_NUMBERS !== 'true') {
+        return null;
+    }
+
+    const strategy = process.env.MASK_STRATEGY || 'aggressive';
+
+    if (strategy === 'standard') {
+        const digits = phoneNumber.replace(/\D/g, '');
+        const last4 = digits.slice(-4);
+        return `xxx-xxx-${last4}`;
+    }
+
+    return 'xxx-xxx-xxxx';
+}
+
 export function truncateText(text: string, maxLength: number): string {
     if (text.length <= maxLength) {
         return text;

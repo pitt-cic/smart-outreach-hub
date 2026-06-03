@@ -142,6 +142,11 @@ export type ChatMessage = {
   /** Whether this message was sent to (outbound) or received from (inbound) the customer. */
   direction: MessageDirection;
   /**
+   * Masked version of the phone number for display purposes.
+   * Null when masking is disabled via environment configuration.
+   */
+  displayPhoneNumber?: Maybe<Scalars['String']['output']>;
+  /**
    * Unique identifier for this message.
    * Auto-generated upon message creation.
    */
@@ -245,6 +250,11 @@ export type Customer = {
   chatHistory: Array<ChatMessage>;
   /** ISO 8601 timestamp of when this customer record was first created in the system. */
   createdAt: Scalars['String']['output'];
+  /**
+   * Masked version of the phone number for display purposes.
+   * Null when masking is disabled via environment configuration.
+   */
+  displayPhoneNumber?: Maybe<Scalars['String']['output']>;
   /** The customer's first name as provided during initial contact or campaign upload. */
   firstName: Scalars['String']['output'];
   /** The customer's last name as provided during initial contact or campaign upload. */
@@ -1065,6 +1075,7 @@ export type CampaignResolvers<ContextType = GraphQLContext, ParentType extends R
 export type ChatMessageResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['ChatMessage'] = ResolversParentTypes['ChatMessage']> = ResolversObject<{
   campaignId?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   direction?: Resolver<ResolversTypes['MessageDirection'], ParentType, ContextType>;
+  displayPhoneNumber?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   message?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   phoneNumber?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
@@ -1075,6 +1086,7 @@ export type ChatMessageResolvers<ContextType = GraphQLContext, ParentType extend
 export type CustomerResolvers<ContextType = GraphQLContext, ParentType extends ResolversParentTypes['Customer'] = ResolversParentTypes['Customer']> = ResolversObject<{
   chatHistory?: Resolver<Array<ResolversTypes['ChatMessage']>, ParentType, ContextType>;
   createdAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  displayPhoneNumber?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   firstName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   lastName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   mostRecentCampaignId?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;

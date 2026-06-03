@@ -91,6 +91,7 @@ export const GET_CUSTOMERS_NEEDING_RESPONSE = `
   query GetCustomersNeedingResponse {
     listCustomersNeedingResponse {
       phoneNumber
+      displayPhoneNumber
       firstName
       lastName
       mostRecentCampaignId
@@ -105,6 +106,7 @@ export const GET_CUSTOMERS_BY_STATUS = `
   query GetCustomersByStatus($status: CustomerStatus!) {
     listCustomersByStatus(status: $status) {
       phoneNumber
+      displayPhoneNumber
       firstName
       lastName
       mostRecentCampaignId
@@ -119,6 +121,7 @@ export const GET_ALL_CUSTOMERS = `
   query GetAllCustomers {
     listAllCustomers {
       phoneNumber
+      displayPhoneNumber
       firstName
       lastName
       mostRecentCampaignId
@@ -133,6 +136,7 @@ export const GET_CUSTOMER = `
   query GetCustomer($phoneNumber: String!) {
     getCustomer(phoneNumber: $phoneNumber) {
       phoneNumber
+      displayPhoneNumber
       firstName
       lastName
       mostRecentCampaignId
@@ -142,6 +146,7 @@ export const GET_CUSTOMER = `
       chatHistory {
         id
         phoneNumber
+        displayPhoneNumber
         campaignId
         message
         direction
@@ -157,6 +162,7 @@ export const GET_CHAT_HISTORY = `
     getChatHistory(phoneNumber: $phoneNumber) {
       id
       phoneNumber
+      displayPhoneNumber
       campaignId
       message
       direction
@@ -171,6 +177,7 @@ export const GET_ALL_MESSAGES = `
     getAllMessages(limit: $limit) {
       id
       phoneNumber
+      displayPhoneNumber
       campaignId
       message
       direction
@@ -270,6 +277,7 @@ export const SEND_MANUAL_MESSAGE = `
     sendManualMessage(phoneNumber: $phoneNumber, message: $message) {
       id
       phoneNumber
+      displayPhoneNumber
       campaignId
       message
       direction
@@ -289,6 +297,7 @@ export const UPDATE_CUSTOMER_STATUS = `
   mutation UpdateCustomerStatus($phoneNumber: String!, $status: CustomerStatus!) {
     updateCustomerStatus(phoneNumber: $phoneNumber, status: $status) {
       phoneNumber
+      displayPhoneNumber
       firstName
       lastName
       mostRecentCampaignId
@@ -304,6 +313,7 @@ export const SIMULATE_INBOUND_MESSAGE = `
     simulateInboundMessage(phoneNumber: $phoneNumber, message: $message) {
       id
       phoneNumber
+      displayPhoneNumber
       campaignId
       message
       direction

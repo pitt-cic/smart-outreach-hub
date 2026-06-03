@@ -4,6 +4,7 @@ import {
     confirmResetPassword,
     confirmSignIn,
     confirmSignUp,
+    fetchUserAttributes,
     getCurrentUser,
     resendSignUpCode,
     resetPassword,
@@ -23,6 +24,7 @@ export interface SignInResult {
 
 export interface AuthContextType {
     user: AuthUser | null;
+    givenName: string | null;
     isLoading: boolean;
     isAuthenticated: boolean;
     signIn: (username: string, password: string) => Promise<SignInResult>;
@@ -52,6 +54,7 @@ interface AuthProviderProps {
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
     const [user, setUser] = useState<AuthUser | null>(null);
+    const [givenName, setGivenName] = useState<string | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
     const checkAuthState = async () => {
@@ -59,8 +62,15 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
             setIsLoading(true);
             const currentUser = await getCurrentUser();
             setUser(currentUser);
+            try {
+                const attributes = await fetchUserAttributes();
+                setGivenName(attributes.given_name || null);
+            } catch {
+                setGivenName(null);
+            }
         } catch (error) {
             setUser(null);
+            setGivenName(null);
         } finally {
             setIsLoading(false);
         }
@@ -79,6 +89,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
                 case 'signedOut':
                     console.log('User signed out');
                     setUser(null);
+                    setGivenName(null);
                     break;
                 case 'tokenRefresh':
                     console.log('Token refreshed');
@@ -86,6 +97,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
                 case 'tokenRefresh_failure':
                     console.log('Token refresh failed');
                     setUser(null);
+                    setGivenName(null);
                     break;
                 default:
                     break;
@@ -214,6 +226,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
 
     const value: AuthContextType = {
         user,
+        givenName,
         isLoading,
         isAuthenticated: !!user,
         signIn: handleSignIn,
